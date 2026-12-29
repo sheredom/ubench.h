@@ -7,7 +7,9 @@ A simple one header solution to benchmarking for C/C++.
 
 ## Usage
 
-Just `#include "ubench.h"` in your code!
+Add `#include "ubench.h"` to your code. When building a C benchmark with GCC
+on Linux, link the math library for `sqrt` by placing `-lm` after the source
+file, for example `gcc bench.c -lm -o bench`.
 
 The current supported platforms are Linux, macOS and Windows.
 
