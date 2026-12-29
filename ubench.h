@@ -306,7 +306,9 @@ static UBENCH_INLINE ubench_int64_t ubench_ns(void) {
   QueryPerformanceCounter(&counter);
   QueryPerformanceFrequency(&frequency);
   return ubench_mul_div(counter.QuadPart, 1000000000, frequency.QuadPart);
-#elif defined(__linux__) && defined(__STRICT_ANSI__)
+#elif defined(__linux__) && defined(__STRICT_ANSI__) &&                        \
+    (!defined(__STDC_VERSION__) || (__STDC_VERSION__ < 201112L) ||             \
+     !defined(TIME_UTC))
   return ubench_mul_div(clock(), 1000000000, CLOCKS_PER_SEC);
 #elif defined(__linux__) || defined(__FreeBSD__) || defined(__OpenBSD__) ||    \
     defined(__NetBSD__) || defined(__DragonFly__) || defined(__sun__) ||       \
