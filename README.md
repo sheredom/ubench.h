@@ -47,13 +47,13 @@ googletest framework:
 
 Benchmarks can fail if their confidence exceeds a certain threshold. The
 default threshold is `2.5%` - anything above this is usually a sign that there
-is too much variance to trust the benchmark result. The reported interval is an approximate 99% confidence interval for the
-mean, calculated as `2.576 * standard deviation / sqrt(sample count)` and
-expressed as a percentage of the mean. A mean of `100us` with an interval of
-`2%` gives an estimated interval of `[98us..102us]` for the mean, rather
-than a range containing 99% of individual measurements. All measured samples
-in the selected pass contribute to the mean and standard deviation; the
-calculation does not discard outliers.
+is too much variance to trust the benchmark result. The reported interval is an
+approximate 99% confidence interval for the mean, calculated as
+`2.576 * standard deviation / sqrt(sample count)` and expressed as a percentage
+of the mean. A mean of `100us` with an interval of `2%` gives an estimated
+interval of `[98us..102us]` for the mean, rather than a range containing 99% of
+individual measurements. All measured samples in the selected pass contribute
+to the mean and standard deviation; the calculation does not discard outliers.
 
 You can change the default threshold of `2.5%` by specifying the
 `--confidence=<confidence>` option, but it is recommended that you keep a value
